@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food Order</title>
+</head>
+<body>
+
+    <h1>Food Order App</h1>
+
+    <form method="POST">
+
+        <input type="text"
+        name="food"
+        placeholder="Food name">
+
+        <br><br>
+
+        <input type="number"
+        name="quantity"
+        placeholder="Quantity">
+
+        <br><br>
+
+        <button type="submit">
+            Order
+        </button>
+
+    </form>
+
+    <hr>
+
+    {% for order in orders %}
+
+        <h2>{{ order.food }}</h2>
+
+        <p>Quantity: {{ order.quantity }}</p>
+
+        <a href="/delete/{{ loop.index0 }}">
+            Delete
+        </a>
+
+        <hr>
+
+    {% endfor %}
+
+</body>
+</html>
